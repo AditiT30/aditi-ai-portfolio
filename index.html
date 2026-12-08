@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aditi Tiwari, AI Product Engineer</title>
+<meta name="claude:search" content="A cinematic, scroll-driven 3D portfolio for an AI product engineer, with a holographic drone that breaks apart into the parts of a trustworthy AI product, a drone swarm over generated terrain, proposed routes to approve, Monte Carlo flight runs and a mesh network. Visitors scroll through chapters and try small interactions. Also known as a WebGL portfolio, Three.js personal site or sci-fi HUD resume.">
+<meta name="description" content="Aditi Tiwari, AI product engineer. I design and build AI products people can check, approve and trust.">
+<meta property="og:title" content="Aditi Tiwari, AI Product Engineer">
+<meta property="og:description" content="I design and build AI products people can check, approve and trust.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2306080a%22/%3E%3Cpath d=%22M16 6 26 24H6z%22 fill=%22none%22 stroke=%22%23ff3b2f%22 stroke-width=%222.5%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="mark" href="#hero">Aditi Tiwari</a>
+  <nav aria-label="Sections">
+    <a href="#method">How I build</a>
+    <a href="#work">Work</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+    <a class="pill" href="./Aditi-Tiwari-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+  </nav>
+</header>
+
+<div class="hud" aria-hidden="true">
+  <div class="hud-tl"><span id="hudChapter">Standby</span></div>
+  <div class="hud-tr"><span>ALT <b id="hudAlt">120</b> m</span><span>LINK <b id="hudLink">OK</b></span></div>
+  <div class="hud-bl"><span>12.97°N 77.59°E</span></div>
+  <div class="hud-br"><span id="hudPct">000</span></div>
+  <div class="progress"><i id="hudBar"></i></div>
+</div>
+
+<div id="tags" class="tags" aria-hidden="true"></div>
+
+<main id="main">
+
+<section id="hero" class="ch ch-hero" data-ch="hero" data-label="Standby">
+  <div class="hero-copy">
+    <p class="kicker">AI Product Engineer</p>
+    <h1 class="split">I build AI products people can check, approve and trust.</h1>
+    <p class="sub">From LLM agents and knowledge graphs to defence-grade autonomy software. I research the problem, design the product and ship the code.</p>
+    <div class="ctas">
+      <a class="btn btn-solid" href="#work">See the work</a>
+      <a class="btn" href="./Aditi-Tiwari-Resume.pdf" target="_blank" rel="noopener">Download résumé</a>
+    </div>
+  </div>
+  <p class="scroll-hint">Scroll to take off</p>
+</section>
+
+<section id="method" class="ch ch-right" data-ch="anatomy" data-label="Anatomy of a trusted AI product">
+  <div class="panel">
+    <p class="kicker">How I build</p>
+    <h2 class="split">Anatomy of an AI product you can trust</h2>
+    <p>Most AI demos look smart and fail quietly. I take products apart into the pieces that make them dependable, then put them back together.</p>
+    <ol class="principles">
+      <li><b>Models propose.</b> An LLM suggests; it never acts on its own.</li>
+      <li><b>Rules verify.</b> Deterministic checks run first and catch what a prompt can't.</li>
+      <li><b>People approve.</b> A named person confirms anything that matters.</li>
+      <li><b>Everything is recorded.</b> Each decision lands in an audit trail you can replay.</li>
+      <li><b>Research before features.</b> Discovery, hypotheses and metrics decide what gets built.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="work" class="ch ch-left" data-ch="routes" data-label="Mission 01 · AI copilot">
+  <div class="panel">
+    <p class="kicker">Selected work · 01</p>
+    <h2 class="split">An AI copilot that waits for a yes</h2>
+    <p>I reframed an inherited multi-agent prototype into a <b>propose-and-confirm</b> planning copilot. Rules run first, the LLM only proposes, and it falls back to rules-only with a stated reason when the model fails.</p>
+    <ul class="facts">
+      <li><b>149</b> commits on planning and mission services</li>
+      <li><b>Knowledge-graph memory</b> with Graphiti, FalkorDB and RAG</li>
+      <li><b>Metrics</b> on approved plans, unedited acceptance and fallback rate</li>
+    </ul>
+    <div class="try" id="tryRoutes">
+      <p class="try-h">Try it: the copilot proposed three routes</p>
+      <div class="seg" role="group" aria-label="Proposed routes">
+        <button data-r="0" aria-pressed="true">Route A</button>
+        <button data-r="1" aria-pressed="false">Route B</button>
+        <button data-r="2" aria-pressed="false">Route C</button>
+      </div>
+      <p class="try-out" id="routeInfo" aria-live="polite">Route A · 4.2 km · battery reserve 31% · assumes wind 12 km/h</p>
+      <button class="btn btn-solid btn-sm" id="approveRoute">Approve route</button>
+    </div>
+  </div>
+</section>
+
+<section class="ch ch-right" data-ch="swarm" data-label="Mission 02 · C2 platform">
+  <div class="panel">
+    <p class="kicker">Selected work · 02</p>
+    <h2 class="split">Autonomy with visible limits</h2>
+    <p>For a defence command-and-control platform for unmanned systems, I turned <b>16 military and customer requirements</b> into a traced architecture: trust boundaries, a run-time monitor that bounds AI planning, and a chain of authority where only a named person approves consequential actions.</p>
+    <ul class="facts">
+      <li><b>Run-time assurance</b> chosen over 3 alternatives</li>
+      <li><b>Lost-link behaviour</b> mapped stage by stage</li>
+      <li><b>650+</b> commits across backend, planning and console</li>
+    </ul>
+    <div class="try">
+      <p class="try-h">Try it: cut the swarm's link</p>
+      <button class="btn btn-sm" id="jamBtn" aria-pressed="false">Jam the link</button>
+      <p class="try-out" id="jamInfo" aria-live="polite">Link nominal. 36 drones on patrol.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ch ch-left" data-ch="montecarlo" data-label="Mission 03 · Simulation">
+  <div class="panel">
+    <p class="kicker">Selected work · 03</p>
+    <h2 class="split">One flight proves nothing. 300 might.</h2>
+    <p>I led discovery for a drone simulator and repositioned it from a generic tool into a <b>test-readiness evidence product</b>: drone profile, scenario, 300 seeded Monte Carlo runs, automated judging and a trust-labelled report.</p>
+    <ul class="facts">
+      <li><b>14</b> research tracks, JTBD segmentation, 5 hypotheses</li>
+      <li><b>Fidelity as a dial:</b> model only what changes a verdict</li>
+      <li><b>±8%</b> trust guardrail against real flight</li>
+    </ul>
+    <div class="try">
+      <p class="try-h">Try it: run a new seeded batch</p>
+      <button class="btn btn-sm" id="runBtn">Run 300 flights</button>
+      <p class="try-out" id="runInfo" aria-live="polite">Seed 7 · 261 of 300 passed · 87% (needs 95%)</p>
+    </div>
+  </div>
+</section>
+
+<section class="ch ch-right" data-ch="mesh" data-label="Mission 04 · Messaging">
+  <div class="panel">
+    <p class="kicker">Selected work · 04</p>
+    <h2 class="split">A stop command must always land</h2>
+    <p>I owned integration for a real-time messaging layer that links the backend, AI planner and console, and turned every delivery incident into a fix plus a regression test.</p>
+    <ul class="facts">
+      <li><b>0 of 1,650</b> stop commands lost under flood</li>
+      <li><b>8.3 ms</b> p99 latency with 50 simulated drones</li>
+      <li><b>Priority lanes</b> so control traffic is never dropped</li>
+    </ul>
+    <div class="try">
+      <p class="try-h">Try it: flood the network</p>
+      <button class="btn btn-sm" id="floodBtn" aria-pressed="false">Flood with telemetry</button>
+      <p class="try-out" id="floodInfo" aria-live="polite">Control packets delivered: 0 · dropped: 0</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="ch ch-wide" data-ch="projects" data-label="Side projects">
+  <div class="wide">
+    <p class="kicker">Projects</p>
+    <h2 class="split">Things I built on my own</h2>
+    <div class="cards">
+      <a class="card" href="https://github.com/AditiT30" target="_blank" rel="noopener">
+        <span class="card-k">Explainable AI · Node.js, Express</span>
+        <h3>Nyaya Engine</h3>
+        <p>Reasoning middleware grounded in classical Nyaya logic. A 10-phase inference pipeline returns confidence-scored decisions (0.36–0.76) with multi-source trust weighting, fallacy detection and auditable belief revision.</p>
+        <span class="card-go">View on GitHub</span>
+      </a>
+      <a class="card" href="https://github.com/AditiT30/inventiq" target="_blank" rel="noopener">
+        <span class="card-k">Full-stack · React, Node.js, Prisma, PostgreSQL, Redis</span>
+        <h3>Inventiq</h3>
+        <p>Real-time inventory and operations system with ACID transactions, Server-Sent Events sync, a sub-2-second analytics dashboard and a Gemini chatbot that answers questions about live stock.</p>
+        <span class="card-go">View on GitHub</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="toolkit" class="ch ch-wide" data-ch="toolkit" data-label="Toolkit">
+  <div class="wide">
+    <p class="kicker">Toolkit</p>
+    <h2 class="split">What I work with</h2>
+    <dl class="kit">
+      <div><dt>AI product</dt><dd>LLM agents, multi-agent systems, human-in-the-loop design, guardrails and fallbacks, RAG, knowledge graphs, entity resolution, LLM evaluation</dd></div>
+      <div><dt>Product</dt><dd>Discovery, market research, JTBD, segmentation, positioning, PRDs, prioritisation, roadmaps, north-star metrics</dd></div>
+      <div><dt>Engineering</dt><dd>TypeScript, Python, Java, React, Next.js, Node.js, Express, REST, WebSockets, SSE, microservices</dd></div>
+      <div><dt>Data and infra</dt><dd>PostgreSQL, MongoDB, Redis, SQLite, Neo4j, FalkorDB, Prisma, Docker, AWS, CI/CD</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="contact" class="ch ch-contact" data-ch="home" data-label="Return to base">
+  <div class="wide contact">
+    <p class="kicker">Currently</p>
+    <p class="now">Product Engineer Intern at Museigen.ai, Bangalore · B.Tech CSE, JSS Academy of Technical Education (2027)</p>
+    <h2 class="split big">Let's build something people can trust.</h2>
+    <div class="links">
+      <a href="mailto:aditirenutiwari@gmail.com">aditirenutiwari@gmail.com</a>
+      <a href="https://www.linkedin.com/in/aditi-t-6377b228b/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/AditiT30" target="_blank" rel="noopener">GitHub</a>
+      <a href="./Aditi-Tiwari-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+    </div>
+    <p class="fine">Built with Three.js, GLSL shaders, GSAP and Lenis. All terrain and aircraft are generated in code.</p>
+  </div>
+</section>
+
+</main>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
